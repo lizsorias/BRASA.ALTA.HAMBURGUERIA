@@ -376,10 +376,6 @@ h2 em {
 }
 
 .foto-bacon {
-  background-image: url('https://images.unsplash.com/photo- bacon?auto=format&fit=crop&w=850&q=80');
-}
-
-.foto-bacon {
   background-image: url('https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=850&q=80');
 }
 
@@ -629,5 +625,30 @@ h2 em {
   .hero-acoes {
     align-items: flex-start;
     flex-direction: column;
+  }
+}
+
+/* Sprint 2 — acessibilidade, foco visível e movimento reduzido */
+a:focus-visible {
+  outline: 2px solid var(--laranja-claro);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--laranja);
+  color: var(--carvao);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
