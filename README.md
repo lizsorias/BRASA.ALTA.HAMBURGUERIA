@@ -1,52 +1,77 @@
 # Brasa Alta — Hamburgueria Artesanal
 
-Projeto acadêmico de site institucional para uma hamburgueria artesanal, criado para a Missão Sprint 1.
+Projeto acadêmico de site institucional, desenvolvido inicialmente na Sprint 1 e revisado na Sprint 2.
 
 ## Arquivos
 - `index.html`: estrutura e conteúdo do site.
-- `style.css`: identidade visual, layout e responsividade.
+- `style.css`: identidade visual, layout, responsividade e estados de acessibilidade.
 
-## Como abrir no VS Code
-1. Extraia o arquivo ZIP.
-2. Abra a pasta `brasa_alta_hamburgueria` no Visual Studio Code.
-3. Abra `index.html` no navegador. Se tiver a extensão Live Server, clique com o botão direito no arquivo e escolha **Open with Live Server**.
+## O que foi revisado na Sprint 2
+- Correção de textos e pequenos problemas de conteúdo.
+- Remoção de uma declaração CSS com endereço de imagem inválido (a regra correta já existia logo abaixo).
+- Melhorias de acessibilidade: foco de teclado visível, texto alternativo nos elementos visuais já existentes e respeito à preferência por movimento reduzido.
+- Preservação da identidade visual e do layout responsivo original.
 
-As fotografias e fontes são carregadas de serviços externos; é necessária conexão com a internet para exibi-las. Os textos, endereço, preços e telefone são demonstrativos e devem ser personalizados pela equipe antes da publicação.
+## Como executar
+1. Extraia o ZIP.
+2. Abra esta pasta no Visual Studio Code.
+3. Abra `index.html` no navegador ou use a extensão Live Server.
+4. Teste a navegação, os links e a visualização em telas menores.
 
-## Fluxo Git para a Sprint
-Execute os comandos dentro da pasta do repositório da equipe. Não faça commits diretamente na `main`.
+As fotografias e fontes são carregadas de serviços externos. É necessária conexão com a internet. Endereço, telefone, preços e informações comerciais são demonstrativos: a equipe deve substituí-los por dados reais antes de divulgar o site.
 
+## Fluxo Git sugerido para a Sprint 2
+
+Execute os comandos no terminal do VS Code, dentro desta pasta. Se o repositório já estiver clonado, faça as alterações na cópia local. Não execute `git init` se a pasta já for um repositório.
+
+### 1. Conferir o estado e criar a branch
 ```bash
-git checkout main
+git status
+git switch main
 git pull origin main
-git checkout -b feature/site-hamburgueria
+git switch -c sprint2
 ```
 
-### Commit 1 — estrutura HTML
+Se a branch `sprint2` já existir:
 ```bash
-git add index.html README.md
-git commit -m "Cria estrutura do site da hamburgueria"
+git switch sprint2
 ```
 
-### Commit 2 — estilos CSS
+### 2. Commit de conteúdo e acessibilidade
 ```bash
-git add style.css
-git commit -m "Adiciona identidade visual responsiva da hamburgueria"
+git add index.html
+git commit -m "Revisa conteúdo e acessibilidade do site"
 ```
 
-### Enviar a branch
+### 3. Commit de estilos
 ```bash
-git push -u origin feature/site-hamburgueria
+git add style.css README.md
+git commit -m "Melhora acessibilidade e documenta Sprint 2"
 ```
 
-## Pull Request
-No GitHub, abra um Pull Request comparando `feature/site-hamburgueria` com `main`. Inclua:
-- Resumo das seções criadas (início, cardápio, história e contato).
-- Captura de tela do site aberto no navegador.
-- Palavra-chave `Closes #N`, substituindo N pelo número real da Issue.
-- Solicitação de revisão de um colega.
+### 4. Enviar a branch ao GitHub
+```bash
+git push -u origin sprint2
+```
 
-Após a revisão e aprovação, faça o merge conforme as regras da equipe e exclua a branch pelo GitHub. Atualize a `main` local e teste novamente.
+### 5. Revisão e integração
+No GitHub, abra um Pull Request de `sprint2` para `main`. Peça a um colega para revisar os arquivos e testar o site. Após aprovação, faça o merge pelo GitHub.
 
-## Comentário sugerido para a Issue
-"Meta da aula: construir a primeira versão responsiva do site da hamburgueria artesanal, com apresentação da marca, cardápio, história e contato; validar no navegador e enviar as alterações por uma feature branch para revisão."
+Depois atualize sua cópia local:
+```bash
+git switch main
+git pull origin main
+```
+
+### Observação importante
+Os comandos acima são instruções para você executar no seu computador. Este pacote não cria nem envia commits para sua conta GitHub automaticamente. Para isso, é necessário executar os comandos com sua conta autenticada no Git/VS Code.
+
+## Checklist de entrega presencial
+- [ ] Abrir o site no navegador.
+- [ ] Testar os links do menu.
+- [ ] Conferir o cardápio e as imagens.
+- [ ] Testar a página em uma largura de celular.
+- [ ] Conferir `git status` e o histórico com `git log --oneline`.
+- [ ] Enviar a branch `sprint2` ao GitHub.
+- [ ] Solicitar revisão de um colega e apresentar o Pull Request.
+- [ ] Demonstrar o site e explicar as melhorias realizadas.
